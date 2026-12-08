@@ -2,8 +2,8 @@
 """Generate the static GitHub Pages site from data/site.json.
 
 Uruchomienie: python build.py
-Wynik trafia do katalogu _site/ (index.html, style.css, script.js, assets/,
-favicon.ico, site.webmanifest, robots.txt, sitemap.xml, CNAME, .nojekyll).
+Wynik trafia do katalogu _site/ (strona główna, strony usług, zasoby statyczne,
+robots.txt, sitemap.xml, CNAME, .nojekyll).
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import shutil
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "site.json"
@@ -186,7 +187,7 @@ def render_care_path(data: dict) -> str:
     </section>'''
 
 
-def render_service_card(item: dict) -> str:
+def render_service_card(item: dict, page: dict | None = None) -> str:
     classes = ["service-card"]
     if item.get("featured"):
         classes.append("featured")
@@ -196,6 +197,10 @@ def render_service_card(item: dict) -> str:
     note = f'<p class="service-note">{esc(item["note"])}</p>' if item.get("note") else ""
     summary = f'<p class="service-summary">{esc(item["summary"])}</p>' if item.get("summary") else ""
     topic = f' data-topic="{esc(item["topic"])}"' if item.get("topic") else ""
+    page_link = ""
+    if page:
+        label = page.get("card_link_label") or page["h1"]
+        page_link = f'<a class="service-landing-link" href="/{esc(page["slug"])}/">{esc(label)}</a>'
     return f'''<article class="{' '.join(classes)}" id="{esc(item.get('id', ''))}">
           <div class="service-icon">{icon_svg(item.get('icon', 'heart'))}</div>
           <p class="card-kicker">{esc(item.get('kicker', ''))}</p>
@@ -207,6 +212,7 @@ def render_service_card(item: dict) -> str:
               <p>{esc(item.get('description', ''))}</p>
               <ul>{bullets}</ul>
               {note}
+              {page_link}
             </div>
           </details>
           <a class="card-link" href="#kontakt"{topic}>{esc(item.get('cta', 'Napisz do mnie'))}</a>
@@ -216,13 +222,20 @@ def render_service_card(item: dict) -> str:
 def render_stages(data: dict) -> str:
     services = as_list(data.get("services", []), "services")
     stages = as_list(data.get("stages", []), "stages")
+    pages = {
+        page.get("service_id"): page
+        for page in as_list(data.get("service_pages", []), "service_pages")
+    }
     known = {stage.get("id") for stage in stages}
     orphans = [s.get("title", "?") for s in services if s.get("stage") not in known]
     if orphans:
         raise ValueError("Usługi bez poprawnego pola 'stage': " + ", ".join(orphans))
     blocks = []
     for stage in stages:
-        cards = "\n".join(render_service_card(s) for s in services if s.get("stage") == stage.get("id"))
+        cards = "\n".join(
+            render_service_card(service, pages.get(service.get("id")))
+            for service in services if service.get("stage") == stage.get("id")
+        )
         if not cards:
             continue
         sid = esc(stage.get("id", ""))
@@ -239,7 +252,7 @@ def render_stages(data: dict) -> str:
 
 
 def render_prices(data: dict, settings: dict) -> str:
-    """Cennik: jedyne miejsce z cenami na stronie (osobna sekcja #cennik)."""
+    """Render the full price list on the homepage; service pages show their matching prices."""
     if not settings.get("show_prices", False):
         return ""
     prices = data.get("prices", {})
@@ -253,7 +266,8 @@ def render_prices(data: dict, settings: dict) -> str:
         for item in as_list(prices.get("packages", []), "prices.packages")
     )
     package_html = f'<div class="price-packages"><h3 class="price-packages-title">Pakiety</h3>{packages}</div>' if packages else ""
-    travel_html = f'<p class="price-travel">{esc(prices.get("travel", ""))}</p>' if prices.get("travel") else ""
+    travel = prices.get("travel")
+    travel_html = f'<p class="price-travel">{esc(travel)}</p>' if travel else ""
     subtitle = f'<p class="price-subtitle">{esc(prices.get("title", ""))}</p>' if prices.get("title") else ""
     intro_html = f'<p class="section-intro">{esc(prices.get("intro", ""))}</p>' if prices.get("intro") else ""
     return f'''<section class="section prices" id="cennik">
@@ -273,10 +287,22 @@ def render_reviews(data: dict, settings: dict) -> str:
     if not settings.get("show_reviews", True):
         return ""
     reviews = data.get("reviews", {})
-    cards = "\n".join(
-        f'''<figure class="review-card"><blockquote class="review-quote"><p>„{esc(item.get('quote', ''))}”</p></blockquote><figcaption class="review-author">{esc(item.get('author', ''))}</figcaption></figure>'''
-        for item in as_list(reviews.get("items", []), "reviews.items")
-    )
+    cards = []
+    for item in as_list(reviews.get("items", []), "reviews.items"):
+        summary = item.get("summary")
+        if summary:
+            review_text = f'<div class="review-quote"><p>{esc(summary)}</p></div>'
+        else:
+            review_text = f'<blockquote class="review-quote"><p>„{esc(item.get("quote", ""))}”</p></blockquote>'
+        date_html = ""
+        if item.get("date"):
+            date = dt.date.fromisoformat(item["date"])
+            date_html = f'<time datetime="{date.isoformat()}">{date:%d.%m.%Y}</time>'
+        cards.append(f'''<figure class="review-card">
+          {review_text}
+          <figcaption class="review-author"><span>{esc(item.get("author", ""))}</span>{date_html}</figcaption>
+        </figure>''')
+    cards_html = "\n".join(cards)
     source_url = safe_http_url(reviews.get("source_url", ""))
     source_name = esc(reviews.get("source_name", "ZnanyLekarz"))
     return f'''<section class="section reviews" id="opinie">
@@ -284,7 +310,7 @@ def render_reviews(data: dict, settings: dict) -> str:
         <h2>{esc(reviews.get('title', ''))}</h2>
         <p class="section-intro">{esc(reviews.get('intro', ''))}</p>
       </div>
-      <div class="review-grid">{cards}</div>
+      <div class="review-grid">{cards_html}</div>
       <p class="reviews-source">{esc(reviews.get('source_note', ''))} <a href="{source_url}" target="_blank" rel="noopener noreferrer">Zobacz wszystkie opinie w serwisie {source_name} ↗</a></p>
     </section>'''
 
@@ -438,17 +464,20 @@ def build_json_ld(data: dict, canonical: str, og_image: str) -> str:
         "logo": absolute_url(base, "assets/icon-512.png"),
         "medicalSpecialty": "Midwifery",
         "areaServed": cities,
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": site.get("locality", ""),
-            "addressRegion": site.get("region", ""),
-            "addressCountry": site.get("country", "PL"),
-        },
         "founder": {"@id": person_id},
         "employee": {"@id": person_id},
         "knowsLanguage": "pl",
         "currenciesAccepted": "PLN",
     }
+    address = str(contact.get("address", "")).strip()
+    if settings.get("show_address", False) and address and not (address.startswith("[") and address.endswith("]")):
+        business["address"] = {
+            "@type": "PostalAddress",
+            "streetAddress": address,
+            "addressLocality": site.get("locality", ""),
+            "addressRegion": site.get("region", ""),
+            "addressCountry": site.get("country", "PL"),
+        }
     tel = phone_digits(contact.get("phone", ""))
     if tel:
         business["telephone"] = tel
@@ -522,13 +551,251 @@ def build_json_ld(data: dict, canonical: str, og_image: str) -> str:
     return payload.replace("<", "\\u003c")
 
 
-def build_sitemap(canonical: str, today: str) -> str:
+def configured_service_pages(data: dict) -> list[dict]:
+    pages = as_list(data.get("service_pages", []), "service_pages")
+    known_services = {service.get("id") for service in as_list(data.get("services", []), "services")}
+    seen_slugs: set[str] = set()
+    seen_services: set[str] = set()
+    for page in pages:
+        slug = page.get("slug", "")
+        service_id = page.get("service_id", "")
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"Nieprawidłowy slug strony usługi: {slug!r}.")
+        if slug == "assets":
+            raise ValueError(f"Slug strony usługi jest zarezerwowany: {slug}.")
+        if slug in seen_slugs:
+            raise ValueError(f"Powtórzony slug strony usługi: {slug}.")
+        if not isinstance(service_id, str) or service_id not in known_services:
+            raise ValueError(f"Strona usługi '{slug}' wskazuje nieznaną usługę: {service_id}.")
+        if service_id in seen_services:
+            raise ValueError(f"Więcej niż jedna strona docelowa dla usługi: {service_id}.")
+        seen_slugs.add(slug)
+        seen_services.add(service_id)
+    for page in pages:
+        related_services = as_list(page.get("related_services", []), "service_pages.related_services")
+        for related in related_services:
+            if not isinstance(related, str) or related == page["service_id"] or related not in seen_services:
+                raise ValueError(f"Nieprawidłowa usługa powiązana '{related}' na stronie '{page['slug']}'.")
+    return pages
+
+
+def build_service_json_ld(data: dict, page: dict, service: dict, canonical: str, price: dict | None) -> str:
+    site = data.get("site", {})
+    base = str(site.get("canonical_url", "")).rstrip("/") + "/"
+    business_id = base + "#praktyka"
+    cities = [{"@type": "City", "name": city} for city in as_list(site.get("service_cities", []), "site.service_cities")]
+    service_node: dict[str, Any] = {
+        "@type": "Service",
+        "@id": canonical + "#usluga",
+        "name": service.get("title", ""),
+        "description": page.get("meta_description", ""),
+        "url": canonical,
+        "provider": {"@id": business_id},
+        "areaServed": cities,
+    }
+    amount = price_number(price.get("price", "")) if price else ""
+    if amount:
+        service_node["offers"] = {
+            "@type": "Offer",
+            "url": canonical,
+            "price": amount,
+            "priceCurrency": "PLN",
+        }
+    graph = [
+        {
+            "@type": "WebPage",
+            "@id": canonical + "#strona",
+            "url": canonical,
+            "name": page.get("title", ""),
+            "description": page.get("meta_description", ""),
+            "inLanguage": "pl-PL",
+            "isPartOf": {"@id": base + "#strona"},
+            "mainEntity": {"@id": service_node["@id"]},
+        },
+        service_node,
+        {
+            "@type": "BreadcrumbList",
+            "@id": canonical + "#okruszki",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Strona główna", "item": base},
+                {"@type": "ListItem", "position": 2, "name": page.get("h1", ""), "item": canonical},
+            ],
+        },
+    ]
+    payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    return payload.replace("<", "\\u003c")
+
+
+def render_call_bar(tel: str) -> str:
+    if not tel:
+        return ""
+    return f'''<div class="call-bar" role="group" aria-label="Szybki kontakt">
+    <a class="call-bar-phone" href="tel:{esc(tel)}">{icon_svg("phone")}Zadzwoń</a>
+    <a class="call-bar-sms" href="sms:{esc(tel)}">{icon_svg("message")}Napisz SMS</a>
+  </div>'''
+
+
+def render_service_price_panel(prices: dict, page: dict, price: dict) -> str:
+    packages_by_name = {
+        entry.get("name"): entry for entry in as_list(prices.get("packages", []), "prices.packages")
+    }
+    package_names = as_list(page.get("package_names", []), f"service_pages.{page['slug']}.package_names")
+    package_blocks = []
+    for package_name in package_names:
+        package = packages_by_name.get(package_name)
+        if package is None:
+            raise ValueError(f"Brak pakietu '{package_name}' dla strony '{page['slug']}'.")
+        package_blocks.append(f'''<div class="service-package-price">
+          <strong>{esc(package.get("name", ""))} · {esc(package.get("price", ""))}</strong>
+          <span>{esc(package.get("duration", ""))}</span>
+        </div>''')
+    packages_html = "\n".join(package_blocks)
+    duration = prices.get("intro")
+    travel = prices.get("travel")
+    duration_html = f'<p class="service-price-duration">{esc(duration)}</p>' if duration else ""
+    travel_html = f'<p class="service-price-travel">{esc(travel)}</p>' if travel else ""
+    return f'''<aside class="service-price-card" aria-labelledby="service-price-title">
+      <h2 id="service-price-title">Cena i dojazd</h2>
+      <p class="service-price-name">{esc(price.get("name", ""))}</p>
+      <p class="service-price-value">{esc(price.get("price", ""))}</p>
+      {packages_html}
+      {duration_html}
+      {travel_html}
+    </aside>'''
+
+
+def render_service_landing_page(data: dict, page: dict, pages: list[dict], template: str) -> str:
+    services = {service.get("id"): service for service in as_list(data.get("services", []), "services")}
+    service = services[page["service_id"]]
+    site = data.get("site", {})
+    brand = data.get("brand", {})
+    contact = data.get("contact", {})
+    canonical_base = str(site.get("canonical_url", "")).strip().rstrip("/") + "/"
+    canonical = canonical_base + page["slug"] + "/"
+    contact_url = "/#kontakt"
+    if service.get("topic"):
+        contact_url = "/?" + urlencode({"usluga": page["service_id"]}) + "#kontakt"
+
+    price = None
+    price_html = ""
+    if data.get("settings", {}).get("show_prices", False):
+        prices = data.get("prices", {})
+        price_name = page.get("price_name")
+        price = next(
+            (entry for entry in as_list(prices.get("items", []), "prices.items") if entry.get("name") == price_name),
+            None,
+        )
+        if price is None:
+            raise ValueError(f"Brak ceny '{price_name}' dla strony '{page['slug']}'.")
+        price_html = render_service_price_panel(prices, page, price)
+
+    sections = "\n".join(
+        f'''<section class="service-info-block">
+          <h2>{esc(section.get("heading", ""))}</h2>
+          <p>{esc(section.get("text", ""))}</p>
+        </section>'''
+        for section in as_list(page.get("sections", []), f"service_pages.{page['slug']}.sections")
+    )
+    bullets = "\n".join(
+        f"<li>{esc(bullet)}</li>"
+        for bullet in as_list(service.get("bullets", []), f"services.{service.get('id')}.bullets")
+    )
+    note = f'<p class="service-note">{esc(service["note"])}</p>' if service.get("note") else ""
+    faqs = as_list(page.get("faqs", []), f"service_pages.{page['slug']}.faqs")
+    faq_html = ""
+    if faqs:
+        faq_items = "\n".join(
+            f'''<details class="faq-item"><summary>{esc(item.get("question", ""))}</summary>
+              <p>{esc(item.get("answer", ""))}</p></details>'''
+            for item in faqs
+        )
+        faq_html = f'''<section class="service-faq" aria-labelledby="service-faq-title">
+          <h2 id="service-faq-title">Częste pytania</h2><div class="faq-list">{faq_items}</div>
+        </section>'''
+
+    related_html = ""
+    related_ids = as_list(page.get("related_services", []), "service_pages.related_services")
+    if related_ids:
+        pages_by_service = {other["service_id"]: other for other in pages}
+        related_pages = [pages_by_service[service_id] for service_id in related_ids]
+        links = "\n".join(f'<a href="/{esc(other["slug"])}/">{esc(other["h1"])}</a>' for other in related_pages)
+        related_html = f'''<section class="service-related" aria-labelledby="related-title">
+      <h2 id="related-title">Powiązane usługi</h2>
+      <nav aria-labelledby="related-title">{links}</nav>
+    </section>'''
+    phone = str(contact.get("phone", "")).strip()
+    tel = phone_digits(phone)
+    direct_contact = ""
+    form_link_class = "button button-primary"
+    if tel:
+        direct_contact = f'''<a class="button button-primary" href="tel:{esc(tel)}">Zadzwoń: {esc(phone_display(phone))}</a>
+          <a class="button button-outline" href="sms:{esc(tel)}">Napisz SMS</a>'''
+        form_link_class = "service-form-link"
+    tagline = " ".join(str(brand.get(key, "")) for key in ("tagline_first", "tagline_highlight", "tagline_last")).strip()
+    illustration_path = str(page.get("illustration") or "").strip()
+    illustration = ""
+    if illustration_path:
+        asset = (ROOT / illustration_path).resolve()
+        if not asset.is_relative_to(ROOT / "assets") or not asset.is_file():
+            raise ValueError(f"Brak ilustracji w assets dla strony '{page['slug']}': {illustration_path}.")
+        src = "/" + asset.relative_to(ROOT).as_posix()
+        illustration = f'''<img class="service-hero-illustration" src="{esc(src)}"
+        alt="{esc(page.get("illustration_alt", ""))}" width="960" height="720" fetchpriority="high" decoding="async">'''
+    replacements = {
+        "{{PAGE_TITLE}}": esc(page["title"]),
+        "{{PAGE_DESCRIPTION}}": esc(page["meta_description"]),
+        "{{CANONICAL_URL}}": esc(canonical),
+        "{{OG_IMAGE}}": esc(absolute_url(canonical_base, site.get("og_image", ""))),
+        "{{OG_IMAGE_ALT}}": esc(site.get("og_image_alt", "")),
+        "{{PAGE_JSON_LD}}": build_service_json_ld(data, page, service, canonical, price),
+        "{{BRAND_OWNER}}": esc(brand.get("owner", "")),
+        "{{BRAND_NAME}}": esc(brand.get("name", "")),
+        "{{BRAND_ARIA}}": esc(f"{brand.get('name', '')}, {tagline}"),
+        "{{BRAND_FOOTER_ARIA}}": esc(f"{brand.get('name', '')}, {brand.get('owner', '')}"),
+        "{{LOGO_MARK}}": LOGO_SVG,
+        "{{TAGLINE}}": esc(tagline),
+        "{{CONTACT_URL}}": esc(contact_url),
+        "{{DIRECT_CONTACT}}": direct_contact,
+        "{{CONTACT_FORM_LINK_CLASS}}": form_link_class,
+        "{{CALL_BAR_HTML}}": render_call_bar(tel),
+        "{{PAGE_H1}}": esc(page["h1"]),
+        "{{SERVICE_KICKER}}": esc(service.get("kicker", "")),
+        "{{SERVICE_LOCATION}}": esc(contact.get("service_area", "")),
+        "{{PAGE_INTRO}}": esc(page["intro"]),
+        "{{SERVICE_ILLUSTRATION}}": illustration,
+        "{{PAGE_SECTIONS}}": sections,
+        "{{SERVICE_BULLETS}}": bullets,
+        "{{SERVICE_NOTE}}": note,
+        "{{PAGE_FAQ}}": faq_html,
+        "{{PRICE_PANEL}}": price_html,
+        "{{RELATED_SECTION}}": related_html,
+        "{{FOOTER_DESCRIPTION}}": esc(brand.get("footer_description", "")),
+        "{{FOOTER_DOMAIN}}": esc(site.get("domain", "")),
+        "{{FOOTER_COPYRIGHT_SUFFIX}}": esc(data.get("footer", {}).get("copyright_suffix", "")),
+        "{{YEAR}}": str(dt.date.today().year),
+    }
+    return fill_template(template, replacements, f"service page {page['slug']}")
+
+
+def fill_template(template: str, replacements: dict[str, str], label: str) -> str:
+    output = template
+    for token, value in replacements.items():
+        output = output.replace(token, value)
+    leftovers = sorted(set(re.findall(r"\{\{[A-Z0-9_]+\}\}", output)))
+    if leftovers:
+        raise ValueError(f"Nieuzupełnione pola szablonu {label}: " + ", ".join(leftovers))
+    return output
+
+
+def build_sitemap(canonical: str, service_urls: list[str]) -> str:
+    urls = [canonical, *service_urls]
+    entries = "\n".join(
+        f"  <url><loc>{esc(url)}</loc></url>"
+        for url in urls
+    )
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{esc(canonical)}</loc>
-    <lastmod>{today}</lastmod>
-  </url>
+{entries}
 </urlset>
 '''
 
@@ -562,8 +829,7 @@ def build_replacements(data: dict) -> dict[str, str]:
     price_nav = '<a href="#cennik">Cennik</a>' if settings.get("show_prices", False) else ""
     reviews_nav = '<a href="#opinie">Opinie</a>' if settings.get("show_reviews", True) else ""
     faq_nav = '<a href="#faq">FAQ</a>' if settings.get("show_faq", True) else ""
-    keywords = ", ".join(str(k) for k in as_list(site.get("keywords", []), "site.keywords"))
-
+    keywords = ", ".join(str(keyword) for keyword in as_list(site.get("keywords", []), "site.keywords"))
     return {
         "{{SITE_TITLE}}": esc(site_title),
         "{{META_DESCRIPTION}}": esc(site.get("meta_description", "")),
@@ -591,10 +857,8 @@ def build_replacements(data: dict) -> dict[str, str]:
         "{{HERO_NOTE}}": esc(hero.get("note", "")),
         "{{HERO_ART_HTML}}": render_hero_art(hero),
         "{{PHONE_HREF}}": esc(f"tel:{tel}") if tel else "#kontakt",
-        "{{SMS_HREF}}": esc(f"sms:{tel}") if tel else "#kontakt",
         "{{PHONE_DISPLAY}}": esc(phone_display(contact.get("phone", ""))),
-        "{{ICON_PHONE}}": icon_svg("phone"),
-        "{{ICON_MESSAGE}}": icon_svg("message"),
+        "{{CALL_BAR_HTML}}": render_call_bar(tel),
         "{{CARE_PATH_HTML}}": render_care_path(data),
         "{{SERVICES_TITLE}}": esc(services_section.get("title", "")),
         "{{SERVICES_INTRO}}": esc(services_section.get("intro", "")),
@@ -637,14 +901,9 @@ def main() -> int:
         with DATA_FILE.open("r", encoding="utf-8") as handle:
             data = json.load(handle)
         template = TEMPLATE_FILE.read_text(encoding="utf-8")
+        service_pages = configured_service_pages(data)
         replacements = build_replacements(data)
-        output = template
-        for token, value in replacements.items():
-            output = output.replace(token, value)
-
-        leftovers = sorted(set(re.findall(r"\{\{[A-Z0-9_]+\}\}", output)))
-        if leftovers:
-            raise ValueError("Nieuzupełnione pola szablonu: " + ", ".join(leftovers))
+        output = fill_template(template, replacements, "strony głównej")
 
         if not data.get("brand", {}).get("name"):
             raise ValueError("Uzupełnij brand.name w data/site.json.")
@@ -656,30 +915,43 @@ def main() -> int:
             raise ValueError("Uzupełnij hero.photo w data/site.json (zdjęcie na pierwszej stronie).")
         if not hero_photo.startswith("http") and not (ROOT / hero_photo).exists():
             raise ValueError(f"hero.photo: nie ma pliku {hero_photo} (wgraj go do repozytorium).")
-        canonical = data["site"]["canonical_url"]
-        today = dt.date.today().isoformat()
+        canonical = str(data["site"]["canonical_url"]).strip()
+        domain = str(data.get("site", {}).get("domain", "")).strip()
+        if domain and not re.fullmatch(r"[A-Za-z0-9.-]+", domain):
+            raise ValueError("site.domain ma nieprawidłowy format domeny.")
+
+        service_html = {}
+        if service_pages:
+            service_template = (ROOT / "templates" / "service.html").read_text(encoding="utf-8")
+            service_html = {
+                page["slug"]: render_service_landing_page(data, page, service_pages, service_template)
+                for page in service_pages
+            }
 
         if OUTPUT_DIR.exists():
             shutil.rmtree(OUTPUT_DIR)
         OUTPUT_DIR.mkdir(parents=True)
         (OUTPUT_DIR / "index.html").write_text(output, encoding="utf-8")
+        service_urls = []
+        for slug, page_html in service_html.items():
+            page_dir = OUTPUT_DIR / slug
+            page_dir.mkdir(parents=True)
+            (page_dir / "index.html").write_text(page_html, encoding="utf-8")
+            service_urls.append(canonical.rstrip("/") + "/" + slug + "/")
         for filename in ROOT_STATIC_FILES:
             source = ROOT / filename
             if source.exists():
                 shutil.copy2(source, OUTPUT_DIR / filename)
         shutil.copytree(ROOT / "assets", OUTPUT_DIR / "assets")
-        (OUTPUT_DIR / "sitemap.xml").write_text(build_sitemap(canonical, today), encoding="utf-8")
+        (OUTPUT_DIR / "sitemap.xml").write_text(build_sitemap(canonical, service_urls), encoding="utf-8")
         (OUTPUT_DIR / "robots.txt").write_text(build_robots(canonical), encoding="utf-8")
 
-        domain = str(data.get("site", {}).get("domain", "")).strip()
         if domain:
-            if not re.fullmatch(r"[A-Za-z0-9.-]+", domain):
-                raise ValueError("site.domain ma nieprawidłowy format domeny.")
             (OUTPUT_DIR / "CNAME").write_text(domain + "\n", encoding="utf-8")
         (OUTPUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
         print(f"Gotowe: wygenerowano {OUTPUT_DIR.relative_to(ROOT)}/index.html")
-        print("Dodatkowo: sitemap.xml, robots.txt, dane strukturalne JSON-LD w <head>.")
+        print(f"Wygenerowano {len(service_pages)} podstron, sitemap.xml, robots.txt i dane JSON-LD.")
         print("Dane wczytano z data/site.json. Plik JSON nie jest kopiowany do katalogu publikacyjnego.")
         return 0
     except (OSError, json.JSONDecodeError, ValueError, KeyError, TypeError) as error:

@@ -2,7 +2,7 @@
   "site": {
     "domain": "czulapolozna.pl",
     "canonical_url": "https://czulapolozna.pl/",
-    "title": "Położna i doradczyni laktacyjna Lublin, Puławy | Czuła Położna",
+    "title": "Katarzyna Muszyńska | Czuła Położna – Lublin i Puławy",
     "meta_description": "Wizyty domowe położnej i doradczyni laktacyjnej w Lublinie, Puławach i okolicy: konsultacja laktacyjna, wizyta poporodowa, szkoła rodzenia, KTG w domu.",
     "keywords": [
       "położna Lublin",
@@ -342,6 +342,207 @@
       "topic": "Rozszerzanie diety i odstawienie od piersi"
     }
   ],
+  "service_pages": [
+    {
+      "slug": "konsultacja-laktacyjna-lublin",
+      "service_id": "konsultacja-laktacyjna",
+      "illustration": "assets/uslugi/konsultacja-laktacyjna.webp",
+      "illustration_alt": "Położna rozmawia z mamą, która trzyma niemowlę na rękach.",
+      "card_link_label": "Jak przebiega konsultacja laktacyjna",
+      "title": "Konsultacja laktacyjna w Lublinie i Puławach | Czuła Położna",
+      "meta_description": "Domowa konsultacja laktacyjna w Lublinie, Puławach i okolicy. Wsparcie przy bólu, trudnościach z przystawieniem, odciąganiu i karmieniu mieszanym.",
+      "h1": "Konsultacja laktacyjna w domu",
+      "intro": "Gdy karmienie boli, trudno przystawić dziecko albo chcesz sprawdzić, jak Wam idzie, mogę przyjechać do Ciebie. Przyjrzymy się karmieniu w warunkach, które znacie z codzienności.",
+      "sections": [
+        {
+          "heading": "Przyglądamy się karmieniu w domu",
+          "text": "Zaczynamy od tego, jak wyglądają Wasze karmienia i w którym momencie robi się trudno. Jeśli w trakcie wizyty dziecko będzie gotowe do karmienia, mogę zobaczyć, jak je układasz, jak przystawia się do piersi albo jak radzi sobie przy butelce. Możemy od razu wypróbować zmianę pozycji i zobaczyć, czy jest Ci wygodniej."
+        },
+        {
+          "heading": "Z czym zostajesz po spotkaniu?",
+          "text": "Pod koniec wizyty ustalamy, od czego możesz zacząć w domu i na co zwrócić uwagę przy kolejnych karmieniach. Jeśli pytania dotyczą odciągania, możemy omówić dobór laktatora i sposób podawania odciągniętego pokarmu. Plan dopasowujemy do tego, jak chcesz karmić i co jest możliwe w Waszej codzienności."
+        }
+      ],
+      "price_name": "Konsultacja laktacyjna",
+      "related_services": ["przygotowanie-do-karmienia", "wizyta-poporodowa"],
+      "faqs": [
+        {
+          "question": "Czy konsultacja jest tylko dla osób karmiących piersią?",
+          "answer": "Nie. Punktem wyjścia są Twoja sytuacja i decyzje dotyczące karmienia. Wspieram mamy karmiące piersią, odciągniętym mlekiem, butelką oraz w sposób mieszany."
+        },
+        {
+          "question": "Co napisać, umawiając konsultację?",
+          "answer": "Podaj miejscowość i preferowany termin. Napisz w jednym lub dwóch zdaniach, z czym chcesz się zgłosić, na przykład że przystawianie boli albo potrzebujesz pomocy przy odciąganiu. Szczegóły omówimy na spotkaniu."
+        }
+      ]
+    },
+    {
+      "slug": "wizyta-poporodowa-lublin",
+      "service_id": "wizyta-poporodowa",
+      "illustration": "assets/uslugi/wizyta-poporodowa.webp",
+      "illustration_alt": "Położna i mama patrzą na noworodka w wiklinowej kołysce.",
+      "card_link_label": "Jak wygląda wizyta po porodzie",
+      "title": "Wizyta poporodowa w Lublinie i Puławach | Czuła Położna",
+      "meta_description": "Wizyta położnej po porodzie w Lublinie, Puławach i okolicy. Ocena połogu, badanie i ważenie noworodka oraz wsparcie w karmieniu w Waszym domu.",
+      "h1": "Wizyta poporodowa w domu",
+      "intro": "Po porodzie wsparcia potrzebuje nie tylko noworodek. Podczas wizyty rozmawiamy o Twoim samopoczuciu i regeneracji, oceniam przebieg połogu oraz badam i ważę dziecko.",
+      "sections": [
+        {
+          "heading": "Twoje samopoczucie i regeneracja",
+          "text": "Możemy zacząć od tego, jak czujesz się po porodzie i co budzi Twój niepokój. Jeśli proponuję badanie, powiem, co chcę sprawdzić, na przykład jak goi się rana. Możesz w każdej chwili dopytać albo poprosić o przerwę."
+        },
+        {
+          "heading": "Co omawiamy w sprawie dziecka?",
+          "text": "Podczas wizyty badam i ważę noworodka. Możemy też przyjrzeć się karmieniu albo wrócić do pytań z pierwszych dni w domu, na przykład o kąpiel lub pielęgnację pępka."
+        },
+        {
+          "heading": "Jedna wizyta lub pakiet",
+          "text": "Na pojedynczej wizycie zajmujemy się pytaniami, które masz w danym momencie. Pakiet trzech spotkań daje możliwość wrócenia do spraw, które wymagają obserwacji w czasie, na przykład do zmian w karmieniu i samopoczuciu od poprzedniej wizyty."
+        }
+      ],
+      "price_name": "Wizyta poporodowa",
+      "package_names": ["Pakiet wizyt poporodowych"],
+      "related_services": ["konsultacja-laktacyjna"],
+      "faqs": [
+        {
+          "question": "Czy prywatna wizyta zastępuje bezpłatny patronaż położnej POZ?",
+          "answer": "Nie. Wizyty patronażowe położnej POZ warto odbywać. Moja wizyta ich nie zastępuje, tylko uzupełnia: trwa około 1,5 godziny i jest na niej czas na spokojną obserwację karmienia, ważenie dziecka i Twoje pytania."
+        },
+        {
+          "question": "Czy muszę przygotować pytania przed wizytą?",
+          "answer": "Nie. Jeśli masz konkretne pytania, możesz je zapisać, ale nie jest to konieczne. Podczas spotkania wspólnie uporządkujemy sytuację i ustalimy, na czym warto się skupić."
+        }
+      ]
+    },
+    {
+      "slug": "domowa-szkola-rodzenia-lublin",
+      "service_id": "szkola-rodzenia",
+      "illustration": "assets/uslugi/domowa-szkola-rodzenia.webp",
+      "illustration_alt": "Położna rozmawia z przyszłą mamą. Obok leżą notatnik i piłka do ćwiczeń.",
+      "card_link_label": "Program domowej szkoły rodzenia",
+      "title": "Domowa szkoła rodzenia w Lublinie i Puławach | Czuła Położna",
+      "meta_description": "Indywidualna szkoła rodzenia z dojazdem w Lublinie, Puławach i okolicy. Przećwicz pozycje i oddech oraz omów plan porodu i rolę bliskiej osoby.",
+      "h1": "Domowa szkoła rodzenia",
+      "intro": "Przygotuj się do porodu i pierwszych dni z dzieckiem podczas indywidualnych spotkań w domu. Program dopasowuję do Twoich pytań, doświadczeń i tematów, które są dla Ciebie najważniejsze.",
+      "sections": [
+        {
+          "heading": "Jak może wyglądać spotkanie?",
+          "text": "Możemy zacząć od omówienia etapów porodu, a potem przećwiczyć pozycje, ruch i oddech. Jeśli chcesz ułożyć lub omówić plan porodu, przyjrzymy się temu, co jest dla Ciebie ważne, także w razie cięcia cesarskiego."
+        },
+        {
+          "heading": "Co możecie przećwiczyć we dwoje?",
+          "text": "Jeśli przy porodzie będzie z Tobą bliska osoba, możecie wspólnie przećwiczyć zmianę pozycji i porozmawiać o tym, jak ma Cię wspierać. Warto omówić też komunikację z personelem, na przykład które pytania chcecie zadać i jak bliska osoba może pomóc Ci przekazać Twoje potrzeby."
+        },
+        {
+          "heading": "Pojedyncze spotkanie lub trzy tematy w pakiecie",
+          "text": "Jedno spotkanie możesz przeznaczyć na konkretną sprawę, na przykład przećwiczenie pozycji porodowych. W pakiecie trzech spotkań tematy dobieramy do Twoich potrzeb. Możemy poświęcić jedno na przygotowanie do porodu, drugie na pierwsze karmienia, a trzecie na opiekę nad noworodkiem."
+        }
+      ],
+      "price_name": "Spotkanie edukacyjne",
+      "package_names": ["Pakiet edukacyjny w ciąży"],
+      "related_services": ["przygotowanie-do-karmienia"],
+      "faqs": [
+        {
+          "question": "Czy partner lub bliska osoba może uczestniczyć w spotkaniu?",
+          "answer": "Tak. Bliska osoba może uczestniczyć w spotkaniu, zadawać pytania i brać udział w ćwiczeniach."
+        }
+      ]
+    },
+    {
+      "slug": "ktg-w-domu-lublin",
+      "service_id": "ktg",
+      "illustration": "assets/uslugi/ktg-w-domu.webp",
+      "illustration_alt": "Przyszła mama odpoczywa w fotelu obok położnej i aparatu KTG.",
+      "card_link_label": "Jak umówić badanie KTG w domu",
+      "title": "Badanie KTG w domu – Lublin i Puławy | Czuła Położna",
+      "meta_description": "Domowe badanie KTG na terenie Lublina, Puław i okolic. Sprawdź, jak umówić wizytę położnej i co obejmuje spotkanie.",
+      "h1": "Badanie KTG w domu",
+      "intro": "Mogę przyjechać do Ciebie i wykonać zapis KTG w domu. Podczas wizyty jest też czas, żeby porozmawiać o Twoich pytaniach dotyczących końcówki ciąży.",
+      "sections": [
+        {
+          "heading": "Co obejmuje domowe badanie KTG?",
+          "text": "KTG, czyli kardiotokografia, rejestruje tętno dziecka oraz czynność skurczową macicy. Podczas wizyty wykonuję zapis w Twoim domu. Możesz zapytać o przebieg badania i porozmawiać o tym, co budzi Twoje wątpliwości w końcówce ciąży."
+        },
+        {
+          "heading": "Jak umówić wizytę?",
+          "text": "Zadzwoń lub skorzystaj z formularza. Podaj miejscowość i preferowany termin. Jeśli lekarz wskazał konkretny termin zapisu KTG, wspomnij o nim podczas umawiania. Przed potwierdzeniem wizyty ustalimy możliwość dojazdu."
+        }
+      ],
+      "price_name": "Badanie KTG w domu",
+      "faqs": [
+        {
+          "question": "Czy KTG w domu zastępuje konsultację lekarską?",
+          "answer": "Nie. Jeśli będą wskazania do dalszej diagnostyki, zalecę kontakt z lekarzem lub odpowiednią placówką."
+        }
+      ]
+    },
+    {
+      "slug": "przygotowanie-do-karmienia-piersia-lublin",
+      "service_id": "przygotowanie-do-karmienia",
+      "illustration": "assets/uslugi/przygotowanie-do-karmienia.webp",
+      "illustration_alt": "Położna pokazuje przyszłej mamie, jak ułożyć dziecko w ramionach, korzystając z lalki.",
+      "card_link_label": "Zakres spotkania o karmieniu przed porodem",
+      "title": "Przygotowanie do karmienia piersią w Lublinie i Puławach | Czuła Położna",
+      "meta_description": "Przygotowanie do karmienia piersią w domu w Lublinie, Puławach i okolicy. Omów pierwsze dni laktacji, pozycje i oznaki skutecznego karmienia.",
+      "h1": "Przygotowanie do karmienia piersią",
+      "intro": "Jeszcze w ciąży możesz przygotować się na pierwsze karmienia. Omówimy, czego spodziewać się w pierwszych dobach i jak rozpoznać, że dziecko skutecznie pobiera pokarm.",
+      "sections": [
+        {
+          "heading": "Przygotowanie na pierwsze doby",
+          "text": "Przejdziemy od pierwszego kontaktu z dzieckiem do podstaw przystawienia i ułożenia do karmienia. Porozmawiamy o sytuacjach, w których warto poprosić o pomoc po powrocie do domu. Jeśli interesuje Cię odciąganie, możemy omówić też przechowywanie pokarmu."
+        },
+        {
+          "heading": "Jeśli masz już własne doświadczenia z karmieniem",
+          "text": "Możesz zacząć od tego, co ostatnim razem było dla Ciebie trudne albo zaskakujące. Jeśli masz pytania o karmienie butelką czy łączenie różnych sposobów karmienia, omówimy je w kontekście tego, jak chcesz zorganizować pierwsze dni z dzieckiem."
+        }
+      ],
+      "price_name": "Spotkanie edukacyjne",
+      "package_names": ["Pakiet edukacyjny w ciąży"],
+      "related_services": ["szkola-rodzenia", "konsultacja-laktacyjna"],
+      "faqs": [
+        {
+          "question": "Czy mogę wybrać ten temat w pakiecie edukacyjnym?",
+          "answer": "Tak. Spotkanie dotyczące karmienia może być jednym z trzech tematów w pakiecie edukacyjnym w ciąży."
+        },
+        {
+          "question": "Czy może dołączyć bliska osoba?",
+          "answer": "Tak. Może zadać własne pytania, a wspólnie możemy omówić, jak ułatwić Ci pierwsze karmienia, na przykład pomóc przygotować wygodne miejsce do karmienia w domu."
+        }
+      ]
+    },
+    {
+      "slug": "nauka-chustonoszenia-lublin",
+      "service_id": "chustonoszenie",
+      "illustration": "assets/uslugi/nauka-chustonoszenia.webp",
+      "illustration_alt": "Mama patrzy na niemowlę noszone blisko siebie w terakotowej chuście.",
+      "card_link_label": "Jak wygląda nauka chustonoszenia",
+      "title": "Nauka chustonoszenia w Lublinie i Puławach | Czuła Położna",
+      "meta_description": "Nauka chustonoszenia podczas wizyty domowej w Lublinie, Puławach i okolicy. Dobór wiązania do dziecka i opiekuna oraz wspólne ćwiczenia.",
+      "h1": "Nauka chustonoszenia w domu",
+      "intro": "Naucz się nosić dziecko w chuście podczas spokojnego spotkania w domu. Dobierzemy wiązanie do Waszych potrzeb i przećwiczymy je krok po kroku, bez pośpiechu.",
+      "sections": [
+        {
+          "heading": "Dobieramy wiązanie do Was",
+          "text": "Zaczynamy od rozmowy o wieku dziecka i o tym, kiedy chcesz korzystać z chusty, na przykład podczas codziennych zajęć w domu. Dobieramy wiązanie do potrzeb dziecka i do Twoich możliwości. Pokazuję kolejne etapy, od przygotowania materiału przez ułożenie dziecka po dociągnięcie chusty."
+        },
+        {
+          "heading": "Próbujesz z moim wsparciem",
+          "text": "Po pokazie wykonujesz wiązanie we własnym tempie. Jeśli trudno Ci ułożyć lub dociągnąć materiał na którymś etapie, możemy zatrzymać się i przećwiczyć właśnie ten fragment. Na koniec jest czas na powtórzenie całego wiązania, żeby łatwiej było odtworzyć je później samodzielnie."
+        }
+      ],
+      "price_name": "Nauka chustonoszenia",
+      "faqs": [
+        {
+          "question": "Czy muszę umieć wiązać chustę przed spotkaniem?",
+          "answer": "Nie. Nauka zaczyna się od podstaw, a kolejne etapy ćwiczymy spokojnie i krok po kroku."
+        },
+        {
+          "question": "Mam już chustę. Czy wspomnieć o tym przy umawianiu?",
+          "answer": "Tak. Napisz, z jakiej chusty korzystasz i co chcesz przećwiczyć. Jeśli wiązałaś ją już samodzielnie, możesz wspomnieć, który etap sprawiał Ci trudność."
+        }
+      ]
+    }
+  ],
   "prices": {
     "title": "Spokojne spotkania w Twoim domu",
     "intro": "Wszystkie usługi realizuję w formie wizyt domowych. Standardowa wizyta trwa około 1,5 godziny.",
@@ -360,13 +561,13 @@
         "name": "Pakiet edukacyjny w ciąży",
         "price": "750 zł",
         "duration": "3 spotkania po około 1,5 godziny",
-        "details": "Każde spotkanie może dotyczyć innego wybranego tematu: przygotowania do porodu, karmienia, połogu lub opieki nad noworodkiem. Oszczędzasz 150 zł."
+        "details": "Każde spotkanie może dotyczyć innego wybranego tematu: przygotowania do porodu, karmienia, połogu lub opieki nad noworodkiem."
       },
       {
         "name": "Pakiet wizyt poporodowych",
         "price": "750 zł",
         "duration": "3 spotkania po około 1,5 godziny",
-        "details": "Ciągłość opieki po porodzie i możliwość dopasowywania wsparcia do zmieniających się potrzeb mamy i dziecka. Oszczędzasz 150 zł."
+        "details": "Ciągłość opieki po porodzie i możliwość dopasowywania wsparcia do zmieniających się potrzeb mamy i dziecka."
       }
     ],
     "travel": "Dojazd na terenie Lublina i Puław jest wliczony w cenę wizyty. Dojeżdżam również do okolicznych miejscowości. Koszt dalszego dojazdu ustalam indywidualnie przed potwierdzeniem wizyty."
@@ -378,9 +579,9 @@
     "source_url": "https://www.znanylekarz.pl/profil/katarzyna-muszynska-2",
     "source_note": "Wybrane słowa mam.",
     "items": [
-      { "quote": "Dzięki Pani Kasi odzyskałam spokój i pewność siebie jako mama.", "author": "Ola M." },
-      { "quote": "Po raz pierwszy poczułam się naprawdę wysłuchana i zrozumiana.", "author": "Natalia" },
-      { "quote": "W najtrudniejszym momencie poczuliśmy się zaopiekowani i bezpieczni.", "author": "MC" }
+      { "summary": "Dzięki Pani Kasi odzyskałam spokój i pewność siebie jako mama.", "author": "Ola M." },
+      { "summary": "Po raz pierwszy poczułam się naprawdę wysłuchana i zrozumiana.", "author": "Natalia" },
+      { "summary": "W najtrudniejszym momencie poczuliśmy się zaopiekowani i bezpieczni.", "author": "MC" }
     ]
   },
   "quote_band": "Nie ma jednej idealnej drogi. Jest Wasza droga i możemy przejść ją razem.",
@@ -389,8 +590,9 @@
     "facts_title": "W skrócie",
     "facts": [
       { "label": "Wykształcenie", "value": "Położnictwo, Uniwersytet Medyczny w Lublinie" },
-      { "label": "Laktacja", "value": "Edukatorka do spraw laktacji, w trakcie przygotowań do egzaminu IBCLC" },
-      { "label": "Doświadczenie", "value": "Szkoła rodzenia, przychodnia POZ, praca wykładowczyni akademickiej" },
+      { "label": "Numer PWZ", "value": "2012585A" },
+      { "label": "Laktacja", "value": "Edukatorka do spraw laktacji. W trakcie przygotowań do egzaminu na międzynarodowy certyfikat doradztwa laktacyjnego IBCLC." },
+      { "label": "Doświadczenie", "value": "Szkoła rodzenia, przychodnia POZ, praca wykładowczyni akademickiej oraz liczne wizyty domowe u mam i ich rodzin." },
       { "label": "Gdzie przyjeżdżam", "value": "Lublin, Puławy i okolice" }
     ],
     "lead": "Jestem położną i doradczynią laktacyjną. Wierzę, że profesjonalna opieka może być jednocześnie konkretna, spokojna i pełna uważności.",
@@ -399,7 +601,7 @@
       "W swojej pracy łączę wiedzę, doświadczenie i praktyczne przygotowanie ze szczerym szacunkiem dla historii, potrzeb i wyborów każdej kobiety. Nie chcę mówić Ci, co powinnaś zrobić. Chcę pomóc Ci zrozumieć, jakie masz możliwości, czego potrzebujesz i które rozwiązania będą zgodne z Tobą.",
       "Towarzyszę kobietom przy różnych wyborach dotyczących porodu, karmienia i opieki nad dzieckiem. Nie oceniam. Słucham, wyjaśniam i pomagam odnaleźć własną drogę. Moją rolą jest przekazać Ci wiedzę, pokazać praktyczne rozwiązania i zapewnić wsparcie, a to Ty decydujesz, z czego chcesz skorzystać.",
       "Doświadczenie zawodowe zdobywałam, pracując w szkole rodzenia, przychodni podstawowej opieki zdrowotnej oraz jako wykładowczyni akademicka. Prowadzenie własnej praktyki pozwala mi pracować indywidualnie, bez pośpiechu i z uważnością na potrzeby kobiety oraz jej rodziny.",
-      "Jestem również edukatorką do spraw laktacji. Przygotowuję się do uzyskania certyfikatu IBCLC i stale rozwijam swoje kompetencje, aby przekazywać profesjonalną, aktualną i dopasowaną do potrzeb wiedzę."
+      "Jestem również edukatorką do spraw laktacji. Przygotowuję się do egzaminu na międzynarodowy certyfikat doradztwa laktacyjnego IBCLC. Stale rozwijam swoje kompetencje, aby przekazywać profesjonalną, aktualną i dopasowaną do potrzeb wiedzę."
     ],
     "signature_first": "Z czułością,",
     "signature_second": "Twoja położna",
@@ -415,7 +617,7 @@
     "qualifications": [
       "Położnictwo, Uniwersytet Medyczny w Lublinie",
       "Edukatorka do spraw laktacji, Centrum Nauki o Laktacji",
-      "W trakcie szkolenia przygotowującego do egzaminu IBCLC",
+      "W trakcie szkolenia przygotowującego do egzaminu na certyfikat IBCLC, uznawany za międzynarodowy standard w specjalistycznym poradnictwie laktacyjnym.",
       "Kurs pielęgniarstwa rodzinnego dla położnych",
       "Kurs pobierania materiału do badań cytologicznych w ramach programu SIMP",
       "Kurs „Holistycznie do porodu”",
@@ -480,7 +682,7 @@
     "items": [
       {
         "question": "Czy wizyty są refundowane przez NFZ?",
-        "answer": "Nie. Wszystkie usługi, które opisuję na tej stronie, są płatne prywatnie. Aktualne ceny znajdziesz w cenniku."
+        "answer": "Nie. Wszystkie usługi, które opisuję na tej stronie, są płatne prywatnie."
       },
       {
         "question": "Mam bezpłatny patronaż położnej z NFZ. Po co mi prywatna wizyta?",

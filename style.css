@@ -467,8 +467,19 @@ p { text-wrap: pretty; }
   color: var(--deep);
 }
 .card-link:hover { border-bottom-color: var(--clay-text); color: var(--clay-text); }
+.service-landing-link {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--clay-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.service-landing-link:hover { color: var(--deep); }
 
-/* ---------- cennik (osobna sekcja, jedyne miejsce z cenami) ---------- */
+/* ---------- cennik strony głównej ---------- */
 
 .prices { background: var(--sand); }
 .price-subtitle { margin: -6px 0 12px; font: italic 21px/1.4 var(--serif); color: var(--deep); }
@@ -517,6 +528,7 @@ p { text-wrap: pretty; }
 /* opinie prostym krojem (DM Sans), bez kursywy: łatwiej przeczytać dłuższy cytat */
 .review-quote p { margin: 0; font: 400 19px/1.6 var(--sans); color: var(--ink); }
 .review-author { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--dusty); font-size: 15px; font-weight: 600; color: var(--muted); }
+.review-author time { display: inline-block; margin-left: 12px; font-size: 14px; font-weight: 400; }
 .reviews-source { max-width: 900px; margin: 26px auto 0; text-align: center; font-size: 15px; color: var(--muted); }
 .reviews-source a { font-weight: 700; color: var(--deep); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -642,7 +654,7 @@ a.contact-item:hover .contact-value { color: var(--clay-text); }
 .contact-form textarea { resize: vertical; }
 .contact-form button[type="submit"] { margin-top: 22px; }
 .form-helper, .copy-status { display: block; margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
-.contact-form-fields[hidden], .message-result[hidden] { display: none !important; }
+.contact-form[hidden], .contact-form-fields[hidden], .message-result[hidden] { display: none !important; }
 
 .message-result h3 { margin-bottom: 8px; }
 .message-result > p { margin-bottom: 18px; font-size: 15px; line-height: 1.7; color: var(--muted); }
@@ -690,7 +702,7 @@ a.contact-item:hover .contact-value { color: var(--clay-text); }
 
 /* ---------- pasek „Zadzwoń” na telefonie ---------- */
 
-.call-bar { display: none; }
+.call-bar, .call-bar[hidden] { display: none; }
 
 /* ==========================================================================
    Wersje responsywne
@@ -735,7 +747,8 @@ a.contact-item:hover .contact-value { color: var(--clay-text); }
 @media (max-width: 760px) {
   :root { --header-h: 72px; --gutter: 20px; }
 
-  body { padding-bottom: 72px; } /* miejsce na pasek „Zadzwoń” */
+  html { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } /* miejsce na pasek kontaktu */
 
   .brand { gap: 9px; }
   .brand-mark { width: 40px; height: 40px; min-width: 40px; font-size: 17px; }
@@ -826,8 +839,6 @@ a.contact-item:hover .contact-value { color: var(--clay-text); }
     font-size: 16px;
     font-weight: 700;
   }
-  .call-bar { transition: transform 0.25s ease; }
-  .call-bar.is-hidden { transform: translateY(110%); }
   .call-bar .line-pictogram { width: 20px; height: 20px; }
   .call-bar-phone { background: var(--clay-button); color: #fff; }
   .call-bar-sms { background: var(--pink); color: var(--deep); }
@@ -842,4 +853,117 @@ a.contact-item:hover .contact-value { color: var(--clay-text); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* ---------- podstrony usług ---------- */
+
+.service-nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; }
+.service-nav a:not(.nav-cta) { padding: 6px 0; border-bottom: 2px solid transparent; }
+.service-nav a:not(.nav-cta):hover { border-bottom-color: var(--dusty); }
+.service-nav .nav-cta { margin-top: 0; }
+.service-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px clamp(22px, 4vw, 48px);
+  color: var(--muted);
+  font-size: 14px;
+}
+.service-breadcrumb a { color: var(--deep); text-decoration: underline; text-underline-offset: 3px; }
+.service-hero {
+  padding: 58px var(--gutter) 66px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.7fr);
+  align-items: center;
+  gap: 7%;
+  background: linear-gradient(112deg, var(--cream) 0 58%, var(--blush) 58% 100%);
+}
+.service-hero-copy { max-width: 700px; justify-self: end; }
+.service-hero-copy:only-child { grid-column: 1 / -1; justify-self: start; }
+.service-kicker { margin: 0 0 14px; color: var(--clay-text); font-size: 15px; font-weight: 700; }
+.service-hero h1 { margin: 0 0 18px; font: 500 clamp(38px, 4.7vw, 64px)/1.08 var(--serif); color: var(--deep); }
+.service-hero-location { margin: 0 0 14px; font-weight: 700; color: var(--deep); }
+.service-hero-lead { max-width: 38em; margin: 0; color: var(--muted); font-size: 18px; line-height: 1.75; }
+.service-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.service-form-link {
+  flex-basis: 100%;
+  width: fit-content;
+  color: var(--deep);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.service-provider { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.service-provider a { color: var(--deep); text-decoration: underline; text-underline-offset: 3px; }
+.service-hero-illustration {
+  display: block;
+  justify-self: center;
+  width: min(100%, 440px);
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.service-page-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px clamp(22px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 350px);
+  grid-template-areas: "content price";
+  align-items: start;
+  gap: clamp(36px, 6vw, 84px);
+}
+.service-content-main { grid-area: content; min-width: 0; }
+.service-content-main:only-child { grid-column: 1 / -1; }
+.service-info-block { padding: 0 0 32px; margin: 0 0 32px; border-bottom: 1px solid var(--line); }
+.service-info-block h2, .service-faq h2, .service-related h2 {
+  margin: 0 0 16px;
+  font: 500 clamp(29px, 3.2vw, 40px)/1.2 var(--serif);
+  color: var(--deep);
+}
+.service-info-block p { max-width: 45em; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.8; }
+.service-scope-list { margin: 0; padding-left: 22px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.service-scope-list li { padding: 3px 0; }
+.service-info-block .service-note { max-width: 45em; margin-top: 18px; }
+.service-price-card { grid-area: price; position: sticky; top: calc(var(--header-h) + 24px); padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--sage-tint); box-shadow: var(--shadow); }
+.service-price-card h2 { margin: 0 0 20px; font: 500 30px/1.2 var(--serif); color: var(--deep); }
+.service-price-name { margin: 0; font-size: 15px; color: var(--muted); }
+.service-price-value { margin: 4px 0 20px; font-size: 34px; font-weight: 700; color: var(--deep); }
+.service-package-price { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); color: var(--deep); }
+.service-package-price span { font-size: 14px; color: var(--muted); }
+.service-price-duration, .service-price-travel { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.service-faq { margin-top: 48px; }
+.service-faq h2 { margin-bottom: 10px; }
+.service-faq .faq-item p { line-height: 1.7; }
+.service-related { padding: 54px var(--gutter); background: var(--cream); text-align: center; }
+.service-related h2 { margin-bottom: 24px; }
+.service-related nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.service-related nav a { padding: 10px 16px; border: 1px solid var(--dusty); border-radius: 24px; background: var(--white); font-weight: 600; }
+.service-related nav a:hover { background: var(--pink); }
+
+@media (max-width: 1100px) {
+  .service-page-content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+  .service-content-main { grid-area: auto; }
+  .service-price-card { grid-area: auto; position: static; max-width: 640px; width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .service-nav { gap: 12px; font-size: 14px; }
+  .service-nav a:not(.nav-cta) { display: none; }
+  .service-hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-top: 40px; padding-bottom: 42px; background: linear-gradient(180deg, var(--cream) 0 72%, var(--blush) 72% 100%); }
+  .service-hero-copy { justify-self: stretch; }
+  .service-hero h1 { font-size: clamp(38px, 10vw, 48px); }
+  .service-hero-lead { font-size: 17px; }
+  .service-hero-actions { flex-direction: column; }
+  .service-hero-actions .button { width: 100%; }
+  .service-hero-illustration { width: min(100%, 320px); }
+  .service-page-content { padding-top: 32px; padding-bottom: 46px; }
+  .service-related { padding-top: 42px; padding-bottom: 42px; }
 }
