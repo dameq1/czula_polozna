@@ -9,4 +9,6 @@ Wspólny szablon znajduje się w `templates/service.html`.
 - `illustration` wskazuje grafikę podstrony w katalogu `assets/` w formacie 4:3.
   `illustration_alt` zawiera jej opis alternatywny.
 - `price_name` i `package_names` wskazują pozycje wspólnego cennika `prices`.
+  Podstrona bez pola `price_name` wyświetla się bez panelu z ceną.
+  Pola `price_duration` i `price_travel` pozwalają dostosować informacje o czasie i dojeździe do danej usługi.
   `settings.show_prices` steruje widocznością cen na stronie głównej i podstronach oraz w ich danych strukturalnych.

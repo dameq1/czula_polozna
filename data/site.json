@@ -114,7 +114,7 @@
   },
   "services_section": {
     "title": "Opieka dopasowana do Ciebie",
-    "intro": "Każda kobieta, każda ciąża i każda rodzina mają własną historię. Możesz skorzystać z pojedynczej wizyty albo wybrać kilka spotkań, które zapewnią Ci ciągłość opieki. Wszystkie usługi realizuję w formie wizyt domowych. Standardowa wizyta trwa około 1,5 godziny, a dzień z położną 6 godzin."
+    "intro": "Każda kobieta, każda ciąża i każda rodzina mają własną historię. Możesz skorzystać z pojedynczej wizyty albo wybrać kilka spotkań, które zapewnią Ci ciągłość opieki. Na wizyty umawiamy się w Twoim domu. Przy porodzie towarzyszę Ci w szpitalu. Standardowa wizyta trwa około 1,5 godziny, a dzień z położną 6 godzin."
   },
   "stages": [
     {
@@ -364,7 +364,7 @@
         }
       ],
       "price_name": "Konsultacja laktacyjna",
-      "related_services": ["przygotowanie-do-karmienia", "wizyta-poporodowa"],
+      "related_services": ["przygotowanie-do-karmienia", "wizyta-poporodowa", "rozszerzanie-diety"],
       "faqs": [
         {
           "question": "Czy konsultacja jest tylko dla osób karmiących piersią?",
@@ -402,7 +402,7 @@
       ],
       "price_name": "Wizyta poporodowa",
       "package_names": ["Pakiet wizyt poporodowych"],
-      "related_services": ["konsultacja-laktacyjna"],
+      "related_services": ["konsultacja-laktacyjna", "dzien-z-polozna"],
       "faqs": [
         {
           "question": "Czy prywatna wizyta zastępuje bezpłatny patronaż położnej POZ?",
@@ -440,7 +440,7 @@
       ],
       "price_name": "Spotkanie edukacyjne",
       "package_names": ["Pakiet edukacyjny w ciąży"],
-      "related_services": ["przygotowanie-do-karmienia"],
+      "related_services": ["przygotowanie-do-karmienia", "opieka-nad-noworodkiem", "relaksacja"],
       "faqs": [
         {
           "question": "Czy partner lub bliska osoba może uczestniczyć w spotkaniu?",
@@ -541,11 +541,178 @@
           "answer": "Tak. Napisz, z jakiej chusty korzystasz i co chcesz przećwiczyć. Jeśli wiązałaś ją już samodzielnie, możesz wspomnieć, który etap sprawiał Ci trudność."
         }
       ]
+    },
+    {
+      "slug": "opieka-nad-noworodkiem-lublin",
+      "service_id": "opieka-nad-noworodkiem",
+      "illustration": "assets/uslugi/opieka-nad-noworodkiem.webp",
+      "illustration_alt": "Położna pokazuje przyszłej mamie przewijanie na lalce treningowej.",
+      "card_link_label": "Co przećwiczymy podczas spotkania",
+      "title": "Opieka nad noworodkiem w Lublinie i Puławach | Czuła Położna",
+      "meta_description": "Praktyczne przygotowanie do opieki nad noworodkiem w domu w Lublinie, Puławach i okolicy. Przećwicz noszenie, kąpiel i przewijanie.",
+      "h1": "Opieka nad noworodkiem",
+      "intro": "Jeszcze w ciąży możesz przećwiczyć czynności, które przydadzą Ci się po powrocie ze szpitala. Pokażę Ci, jak podnosić, przewijać i kąpać dziecko. Będzie czas na samodzielne próby i powtórki.",
+      "sections": [
+        {
+          "heading": "Ćwiczymy w Twoim tempie",
+          "text": "Możemy zacząć od czynności, przy której czujesz się najmniej pewnie. Najpierw ją pokazuję, potem próbujesz samodzielnie. Możemy powtórzyć wybrany ruch albo całą czynność, na przykład podnoszenie, odkładanie i ubieranie dziecka."
+        },
+        {
+          "heading": "Przygotowanie pierwszych dni w domu",
+          "text": "Porozmawiamy o codziennej higienie, pielęgnacji pępka i organizacji pierwszych dni po powrocie ze szpitala. Jeśli na spotkaniu będzie bliska osoba, możecie oboje spróbować przewijania i noszenia."
+        }
+      ],
+      "price_name": "Opieka nad noworodkiem",
+      "package_names": ["Pakiet edukacyjny w ciąży"],
+      "related_services": ["szkola-rodzenia", "wizyta-poporodowa"],
+      "faqs": [
+        {
+          "question": "Czy mogę wybrać ten temat w pakiecie edukacyjnym?",
+          "answer": "Tak. Opieka nad noworodkiem może być tematem jednego z trzech spotkań w pakiecie edukacyjnym w ciąży."
+        },
+        {
+          "question": "Czy bliska osoba może ćwiczyć razem ze mną?",
+          "answer": "Tak. Możecie ćwiczyć po kolei i zadawać własne pytania o to, jak dzielić się opieką nad dzieckiem."
+        }
+      ]
+    },
+    {
+      "slug": "relaksacja-w-ciazy-lublin",
+      "service_id": "relaksacja",
+      "illustration": "assets/uslugi/relaksacja-w-ciazy.webp",
+      "illustration_alt": "Przyszła mama na piłce ćwiczy spokojny oddech w towarzystwie położnej.",
+      "card_link_label": "Jak wygląda spotkanie o relaksacji",
+      "title": "Relaksacja w ciąży i spokojny poród – Lublin i Puławy | Czuła Położna",
+      "meta_description": "Domowe spotkanie o relaksacji w ciąży w Lublinie, Puławach i okolicy. Poznaj ćwiczenia oddechowe, rozluźnianie i wizualizacje inspirowane hipnoporodem.",
+      "h1": "Relaksacja w ciąży i spokojny poród",
+      "intro": "Podczas spotkania w domu poznasz ćwiczenia oddechowe, sposoby rozluźniania ciała i wizualizacje inspirowane hipnoporodem. Wypróbujesz je w swoim tempie i wybierzesz te, do których chcesz wracać.",
+      "sections": [
+        {
+          "heading": "Próbujemy różnych sposobów relaksacji",
+          "text": "Zaczynamy od rozmowy o tym, kiedy czujesz napięcie i co dotąd pomagało Ci odpocząć. Potem próbujemy oddechu, rozluźniania lub pracy z wyobraźnią. Możesz dopytywać i wracać do ćwiczeń, które chcesz lepiej poznać."
+        },
+        {
+          "heading": "Co może Cię wspierać podczas porodu?",
+          "text": "Porozmawiamy o tym, jakie warunki ułatwiają Ci skupienie i co pomaga odzyskać spokój w zmieniającej się sytuacji. Możemy też omówić, czego będziesz potrzebować od osoby, która będzie Ci towarzyszyć."
+        }
+      ],
+      "related_services": ["szkola-rodzenia", "towarzyszenie-w-porodzie"],
+      "faqs": [
+        {
+          "question": "Czy muszę wcześniej znać techniki hipnoporodu?",
+          "answer": "Możemy zacząć od podstaw. Na spotkaniu pokażę Ci ćwiczenia i będzie czas, żeby wypróbować je razem."
+        },
+        {
+          "question": "Czy mogę zaprosić bliską osobę?",
+          "answer": "Tak. Może wziąć udział w ćwiczeniach i dowiedzieć się, jakie wsparcie będzie Ci odpowiadać."
+        }
+      ]
+    },
+    {
+      "slug": "towarzyszenie-w-porodzie-lublin",
+      "service_id": "towarzyszenie-w-porodzie",
+      "illustration": "assets/uslugi/towarzyszenie-w-porodzie.webp",
+      "illustration_alt": "Położna trzyma rodzącą kobietę za rękę, a bliska osoba siedzi obok na szpitalnym łóżku.",
+      "card_link_label": "Jak wygląda towarzyszenie w porodzie",
+      "title": "Towarzyszenie w porodzie – Lublin i Puławy | Czuła Położna",
+      "meta_description": "Wsparcie w trakcie porodu w szpitalu, dwa spotkania w ciąży i jedna wizyta po porodzie. Zapytaj o towarzyszenie w Lublinie, Puławach i okolicy.",
+      "h1": "Towarzyszenie w porodzie",
+      "intro": "Spotkamy się dwa razy jeszcze w ciąży, by porozmawiać o Twoich potrzebach. Podczas porodu w szpitalu mogę wspierać Ciebie i bliską osobę, a po narodzinach odwiedzę Was w domu.",
+      "sections": [
+        {
+          "heading": "Spotkania w ciąży",
+          "text": "Na dwóch spotkaniach przygotowujących ustalimy, co jest dla Ciebie ważne i jak mogę Ci pomóc. Porozmawiamy o roli osoby towarzyszącej i o tym, jak będziemy w kontakcie przed porodem."
+        },
+        {
+          "heading": "Wsparcie podczas porodu",
+          "text": "W zależności od Twoich potrzeb mogę pomóc Ci korzystać z oddechu, ruchu, dotyku i poznanych wcześniej sposobów relaksacji. Jeśli jest z Tobą bliska osoba, podpowiem jej, jak może Cię wspierać w danym momencie."
+        }
+      ],
+      "price_name": "Towarzyszenie w porodzie",
+      "price_duration": "W cenie są dwa spotkania w ciąży, gotowość i wsparcie przy porodzie oraz jedna wizyta po porodzie.",
+      "price_travel": "",
+      "related_services": ["szkola-rodzenia", "relaksacja", "wizyta-poporodowa"],
+      "faqs": [
+        {
+          "question": "Kto odpowiada za opiekę medyczną podczas porodu?",
+          "answer": "Za opiekę medyczną odpowiada personel szpitala. Moja rola obejmuje wsparcie emocjonalne, informacyjne i fizyczne."
+        },
+        {
+          "question": "Co podać w pierwszej wiadomości?",
+          "answer": "Napisz, na kiedy masz przewidywany termin porodu i w którym szpitalu planujesz rodzić. Porozmawiamy o Twoich potrzebach i sprawdzimy możliwość spotkania."
+        }
+      ]
+    },
+    {
+      "slug": "dzien-z-polozna-lublin",
+      "service_id": "dzien-z-polozna",
+      "illustration": "assets/uslugi/dzien-z-polozna.webp",
+      "illustration_alt": "Położna rozmawia na kanapie z mamą trzymającą noworodka.",
+      "card_link_label": "Jak wygląda dzień z położną",
+      "title": "Dzień z położną w domu – Lublin i Puławy | Czuła Położna",
+      "meta_description": "Sześć godzin wsparcia położnej w Waszym domu w Lublinie, Puławach i okolicy. Pomoc w karmieniu, pielęgnacji i codziennej opiece nad dzieckiem.",
+      "h1": "Dzień z położną",
+      "intro": "Spędzę z Wami sześć godzin w domu w pierwszych dniach z dzieckiem. Możemy przyjrzeć się karmieniu, przećwiczyć pielęgnację i spokojnie porozmawiać o tym, co zajmuje Was na co dzień.",
+      "sections": [
+        {
+          "heading": "Podążamy za rytmem Waszego dnia",
+          "text": "Zaczniemy od spraw, które są dla Was najważniejsze. Będzie czas, żeby przyjrzeć się temu, jak zwykle karmicie, nosicie i uspokajacie dziecko, oraz omówić pytania, które pojawią się w trakcie dnia."
+        },
+        {
+          "heading": "Możemy wrócić do ćwiczeń i pytań",
+          "text": "Jeśli chcesz poczuć się pewniej przy przewijaniu lub noszeniu dziecka, możemy to przećwiczyć i później powtórzyć. Pod koniec spotkania omówimy rozwiązania, które sprawdziły się u Was."
+        }
+      ],
+      "price_name": "Dzień z położną",
+      "price_duration": "Wizyta w Twoim domu trwa 6 godzin.",
+      "related_services": ["wizyta-poporodowa", "konsultacja-laktacyjna"],
+      "faqs": [
+        {
+          "question": "Jakie tematy możemy poruszyć w trakcie wizyty?",
+          "answer": "Możemy zająć się karmieniem, pielęgnacją, przewijaniem, noszeniem i uspokajaniem dziecka. Na początku ustalimy, co najbardziej przyda się Waszej rodzinie."
+        },
+        {
+          "question": "Czy ktoś bliski może być z nami podczas spotkania?",
+          "answer": "Tak. Może zadawać pytania i brać udział w ćwiczeniach związanych z codzienną opieką nad dzieckiem."
+        }
+      ]
+    },
+    {
+      "slug": "rozszerzanie-diety-i-odstawienie-od-piersi-lublin",
+      "service_id": "rozszerzanie-diety",
+      "illustration": "assets/uslugi/rozszerzanie-diety.webp",
+      "illustration_alt": "Mama i położna rozmawiają przy stole obok dziecka w krzesełku do karmienia.",
+      "card_link_label": "Co omówimy podczas konsultacji",
+      "title": "Rozszerzanie diety i odstawienie od piersi – Lublin i Puławy | Czuła Położna",
+      "meta_description": "Domowa konsultacja o rozszerzaniu diety lub zakończeniu karmienia piersią w Lublinie, Puławach i okolicy. Plan dopasowany do Waszej rodziny.",
+      "h1": "Rozszerzanie diety i odstawienie od piersi",
+      "intro": "Jeśli przygotowujesz się do pierwszych posiłków dziecka albo myślisz o zakończeniu karmienia piersią, możemy omówić Twoje pytania podczas wizyty w domu. Wspólnie ułożymy plan uwzględniający potrzeby dziecka i Twoje.",
+      "sections": [
+        {
+          "heading": "Przygotowanie do pierwszych posiłków",
+          "text": "Porozmawiamy o wieku dziecka, jego gotowości do rozszerzania diety i o tym, jak wygląda u Was karmienie. Na tej podstawie ustalimy, od czego chcecie zacząć i do jakich pytań warto wrócić."
+        },
+        {
+          "heading": "Planowanie zakończenia karmienia piersią",
+          "text": "Możemy przyjrzeć się temu, jaką rolę karmienie pełni w Waszej codzienności i co chcesz zmienić. Omówimy możliwości oraz wybierzemy tempo, które uwzględnia Twój komfort i potrzeby dziecka."
+        }
+      ],
+      "related_services": ["konsultacja-laktacyjna"],
+      "faqs": [
+        {
+          "question": "Czy mogę umówić się tylko w sprawie rozszerzania diety?",
+          "answer": "Tak. Możemy poświęcić spotkanie jednemu tematowi, zależnie od tego, czego potrzebujesz."
+        },
+        {
+          "question": "Co napisać, umawiając konsultację?",
+          "answer": "Podaj miejscowość, wiek dziecka i temat, o którym chcesz porozmawiać. Możesz też dopisać, na jakim etapie jesteście."
+        }
+      ]
     }
   ],
   "prices": {
     "title": "Spokojne spotkania w Twoim domu",
-    "intro": "Wszystkie usługi realizuję w formie wizyt domowych. Standardowa wizyta trwa około 1,5 godziny.",
+    "intro": "Standardowa wizyta domowa trwa około 1,5 godziny.",
     "items": [
       { "name": "Konsultacja laktacyjna", "price": "300 zł" },
       { "name": "Wizyta poporodowa", "price": "300 zł" },
@@ -698,7 +865,7 @@
       },
       {
         "question": "Czy wszystkie wizyty odbywają się w domu?",
-        "answer": "Tak. Wszystkie oferowane przeze mnie usługi realizuję podczas wizyt domowych."
+        "answer": "Na wizyty umawiamy się w Twoim domu. Przy porodzie towarzyszę Ci w szpitalu."
       },
       {
         "question": "Gdzie dojeżdżasz?",

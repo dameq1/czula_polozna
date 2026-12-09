@@ -650,12 +650,13 @@ def render_service_price_panel(prices: dict, page: dict, price: dict) -> str:
           <span>{esc(package.get("duration", ""))}</span>
         </div>''')
     packages_html = "\n".join(package_blocks)
-    duration = prices.get("intro")
-    travel = prices.get("travel")
+    duration = page.get("price_duration", prices.get("intro"))
+    travel = page.get("price_travel", prices.get("travel"))
+    heading = "Cena i dojazd" if travel else "Cena"
     duration_html = f'<p class="service-price-duration">{esc(duration)}</p>' if duration else ""
     travel_html = f'<p class="service-price-travel">{esc(travel)}</p>' if travel else ""
     return f'''<aside class="service-price-card" aria-labelledby="service-price-title">
-      <h2 id="service-price-title">Cena i dojazd</h2>
+      <h2 id="service-price-title">{heading}</h2>
       <p class="service-price-name">{esc(price.get("name", ""))}</p>
       <p class="service-price-value">{esc(price.get("price", ""))}</p>
       {packages_html}
@@ -678,9 +679,9 @@ def render_service_landing_page(data: dict, page: dict, pages: list[dict], templ
 
     price = None
     price_html = ""
-    if data.get("settings", {}).get("show_prices", False):
+    price_name = page.get("price_name")
+    if price_name is not None and data.get("settings", {}).get("show_prices", False):
         prices = data.get("prices", {})
-        price_name = page.get("price_name")
         price = next(
             (entry for entry in as_list(prices.get("items", []), "prices.items") if entry.get("name") == price_name),
             None,
